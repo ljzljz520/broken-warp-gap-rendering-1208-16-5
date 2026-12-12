@@ -1,17 +1,26 @@
-import { Worker } from 'node:worker_threads';
-import { fileURLToPath } from 'node:url';
-import path from 'node:path';
 import { fillPixelBand, HIGHLIGHT } from './renderKernel.js';
 
 const isNode =
   typeof WorkerGlobalScope === 'undefined' &&
   typeof globalThis.process?.versions?.node === 'string';
 
+// Node-only imports stay dynamic: static `node:*` specifiers would make the
+// whole module unresolvable in the browser.
+let NodeWorker = null;
+let nodeWorkerFile = null;
+if (isNode) {
+  NodeWorker = (await import('node:worker_threads')).Worker;
+  const [{ fileURLToPath }, path] = await Promise.all([
+    import('node:url'),
+    import('node:path'),
+  ]);
+  nodeWorkerFile = path.join(
+    path.dirname(fileURLToPath(import.meta.url)),
+    'paintWorker.js',
+  );
+}
+
 const workerUrl = new URL('./paintWorker.js', import.meta.url);
-const nodeWorkerFile = path.join(
-  path.dirname(fileURLToPath(import.meta.url)),
-  'paintWorker.js',
-);
 
 // A fixed pool of painters, each permanently owning one row-band slot. The
 // pool is lazily created and reused across renderGrid calls so slider drags do
@@ -20,7 +29,7 @@ let pool = null;
 
 function createWorker() {
   const worker = isNode
-    ? new Worker(nodeWorkerFile)
+    ? new NodeWorker(nodeWorkerFile)
     : new Worker(workerUrl, { type: 'module' });
   // One durable listener drains replies into a per-worker queue.
   const entry = { worker, queue: [] };

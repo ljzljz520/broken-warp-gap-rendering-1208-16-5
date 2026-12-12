@@ -10,6 +10,9 @@ export function decodeBand(bytes) {
   const colors = new Uint32Array(width * weftRows);
   const kind = new Uint8Array(width * weftRows);
   const marks = [];
+  const retractions = [];
+  const overrides = new Map();
+  const markIndex = new Map();
   let off = header.headerLength;
   let row = 0;
   let cursor = 0;
@@ -53,9 +56,33 @@ export function decodeBand(bytes) {
       const colorId = readVarint();
       if (warp >= width || weft >= weftRows) throw new Error('mark out of range');
       const idx = weft * width + warp;
-      kind[idx] = KIND.MISSING;
-      colors[idx] = colorId;
-      marks.push({ warp, weft, colorId });
+      const existing = markIndex.get(idx);
+      if (existing) {
+        // Re-confirming an already broken lattice only updates the shade.
+        existing.colorId = colorId;
+        colors[idx] = colorId;
+      } else {
+        overrides.set(idx, { kind: kind[idx], color: colors[idx] });
+        kind[idx] = KIND.MISSING;
+        colors[idx] = colorId;
+        const mark = { warp, weft, colorId };
+        markIndex.set(idx, mark);
+        marks.push(mark);
+      }
+    } else if (tag === TAGS.RETRACT) {
+      const warp = readVarint();
+      const weft = readVarint();
+      if (warp >= width || weft >= weftRows) throw new Error('retract out of range');
+      const idx = weft * width + warp;
+      const mark = markIndex.get(idx);
+      if (!mark) throw new Error('retract without a confirmed mark');
+      markIndex.delete(idx);
+      marks.splice(marks.indexOf(mark), 1);
+      const base = overrides.get(idx);
+      overrides.delete(idx);
+      kind[idx] = base.kind;
+      colors[idx] = base.color;
+      retractions.push({ warp, weft, colorId: mark.colorId });
     } else if (tag === TAGS.ROW_END) {
       if (cursor !== width) throw new Error(`row ${row} incomplete at ROW_END`);
       row++;
@@ -64,7 +91,7 @@ export function decodeBand(bytes) {
     } else if (tag === TAGS.BAND_END) {
       if (rowEnds !== weftRows) throw new Error('BAND_END before all rows arrived');
       marks.sort((a, b) => a.weft - b.weft || a.warp - b.warp);
-      return { header, width, weftRows, colors, kind, marks, length: bytes.length };
+      return { header, width, weftRows, colors, kind, marks, retractions, length: bytes.length };
     } else {
       throw new Error(`unknown record tag 0x${tag.toString(16)} at offset ${off - 1}`);
     }

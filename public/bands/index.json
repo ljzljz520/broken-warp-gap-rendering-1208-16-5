@@ -8,7 +8,9 @@
     "wovenCells": 153,
     "groundCells": 131,
     "missingCells": 4,
-    "markCount": 4
+    "markCount": 4,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 2,
@@ -19,7 +21,9 @@
     "wovenCells": 1893,
     "groundCells": 2057,
     "missingCells": 15,
-    "markCount": 15
+    "markCount": 15,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 3,
@@ -30,7 +34,9 @@
     "wovenCells": 4943,
     "groundCells": 6595,
     "missingCells": 26,
-    "markCount": 26
+    "markCount": 26,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 4,
@@ -41,7 +47,9 @@
     "wovenCells": 2294,
     "groundCells": 4554,
     "missingCells": 37,
-    "markCount": 37
+    "markCount": 37,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 5,
@@ -52,7 +60,9 @@
     "wovenCells": 4997,
     "groundCells": 12883,
     "missingCells": 8,
-    "markCount": 8
+    "markCount": 8,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 6,
@@ -63,7 +73,9 @@
     "wovenCells": 3429,
     "groundCells": 4285,
     "missingCells": 19,
-    "markCount": 19
+    "markCount": 19,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 7,
@@ -74,7 +86,9 @@
     "wovenCells": 1621,
     "groundCells": 2489,
     "missingCells": 30,
-    "markCount": 30
+    "markCount": 30,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 8,
@@ -85,7 +99,9 @@
     "wovenCells": 675,
     "groundCells": 1210,
     "missingCells": 24,
-    "markCount": 24
+    "markCount": 24,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 9,
@@ -96,7 +112,9 @@
     "wovenCells": 2787,
     "groundCells": 6321,
     "missingCells": 12,
-    "markCount": 12
+    "markCount": 12,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 10,
@@ -107,7 +125,9 @@
     "wovenCells": 11503,
     "groundCells": 8727,
     "missingCells": 23,
-    "markCount": 23
+    "markCount": 23,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 11,
@@ -118,7 +138,9 @@
     "wovenCells": 4607,
     "groundCells": 7387,
     "missingCells": 34,
-    "markCount": 34
+    "markCount": 34,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 12,
@@ -129,7 +151,9 @@
     "wovenCells": 1330,
     "groundCells": 2230,
     "missingCells": 5,
-    "markCount": 5
+    "markCount": 5,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 13,
@@ -140,7 +164,9 @@
     "wovenCells": 1446,
     "groundCells": 1802,
     "missingCells": 16,
-    "markCount": 16
+    "markCount": 16,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 14,
@@ -151,7 +177,9 @@
     "wovenCells": 5808,
     "groundCells": 4770,
     "missingCells": 27,
-    "markCount": 27
+    "markCount": 27,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 15,
@@ -162,7 +190,9 @@
     "wovenCells": 2487,
     "groundCells": 2312,
     "missingCells": 29,
-    "markCount": 29
+    "markCount": 29,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 16,
@@ -173,7 +203,9 @@
     "wovenCells": 6665,
     "groundCells": 8899,
     "missingCells": 9,
-    "markCount": 9
+    "markCount": 9,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 17,
@@ -184,7 +216,9 @@
     "wovenCells": 1411,
     "groundCells": 2889,
     "missingCells": 20,
-    "markCount": 20
+    "markCount": 20,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 18,
@@ -195,7 +229,9 @@
     "wovenCells": 864,
     "groundCells": 2974,
     "missingCells": 31,
-    "markCount": 31
+    "markCount": 31,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 19,
@@ -206,7 +242,9 @@
     "wovenCells": 5025,
     "groundCells": 6273,
     "missingCells": 42,
-    "markCount": 42
+    "markCount": 42,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 20,
@@ -217,7 +255,9 @@
     "wovenCells": 3348,
     "groundCells": 4132,
     "missingCells": 13,
-    "markCount": 13
+    "markCount": 13,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 21,
@@ -228,7 +268,9 @@
     "wovenCells": 7302,
     "groundCells": 11042,
     "missingCells": 24,
-    "markCount": 24
+    "markCount": 24,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 22,
@@ -239,7 +281,9 @@
     "wovenCells": 2340,
     "groundCells": 6670,
     "missingCells": 35,
-    "markCount": 35
+    "markCount": 35,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 23,
@@ -250,7 +294,9 @@
     "wovenCells": 2099,
     "groundCells": 1619,
     "missingCells": 6,
-    "markCount": 6
+    "markCount": 6,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 24,
@@ -261,7 +307,9 @@
     "wovenCells": 1002,
     "groundCells": 1306,
     "missingCells": 17,
-    "markCount": 17
+    "markCount": 17,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 25,
@@ -272,7 +320,9 @@
     "wovenCells": 3680,
     "groundCells": 5700,
     "missingCells": 28,
-    "markCount": 28
+    "markCount": 28,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 26,
@@ -283,7 +333,9 @@
     "wovenCells": 631,
     "groundCells": 1883,
     "missingCells": 19,
-    "markCount": 19
+    "markCount": 19,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 27,
@@ -294,7 +346,9 @@
     "wovenCells": 6419,
     "groundCells": 6591,
     "missingCells": 10,
-    "markCount": 10
+    "markCount": 10,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 28,
@@ -305,7 +359,9 @@
     "wovenCells": 13195,
     "groundCells": 14213,
     "missingCells": 21,
-    "markCount": 21
+    "markCount": 21,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 29,
@@ -316,7 +372,9 @@
     "wovenCells": 1433,
     "groundCells": 1895,
     "missingCells": 32,
-    "markCount": 32
+    "markCount": 32,
+    "retractCount": 0,
+    "acceptance": false
   },
   {
     "bandId": 30,
@@ -327,6 +385,21 @@
     "wovenCells": 3709,
     "groundCells": 6821,
     "missingCells": 43,
-    "markCount": 43
+    "markCount": 43,
+    "retractCount": 0,
+    "acceptance": false
+  },
+  {
+    "bandId": 31,
+    "file": "bands/band-31.fab",
+    "width": 240,
+    "weftRows": 160,
+    "bytes": 1533,
+    "wovenCells": 8903,
+    "groundCells": 29469,
+    "missingCells": 28,
+    "markCount": 28,
+    "retractCount": 4,
+    "acceptance": true
   }
 ]

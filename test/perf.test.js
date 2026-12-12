@@ -2,6 +2,13 @@ import { test, testAsync, assert, assertEqual, summary } from './harness.js';
 import { renderGrid, splitRowBands, disposeWorkerPool } from '../src/renderer.js';
 import { fillPixelBand, HIGHLIGHT, buildColorLut, PAPER_ABGR } from '../src/renderKernel.js';
 import { KIND } from '../src/streamDecoder.js';
+import { makeRng } from '../src/bandGenerator.js';
+import {
+  generatePhotoTable,
+  buildPhotoIndex,
+  findPhoto,
+  loadPhotoIndex,
+} from '../src/photoIndex.js';
 
 const WIDTH = 2400;
 const ROWS = 1000;
@@ -134,6 +141,69 @@ await testAsync('four workers fill all 2.4M cells in under 1 second', async () =
   const median = timings.sort((a, b) => a - b)[2];
   console.log(`  timings (ms): ${timings.map((t) => t.toFixed(1)).join(', ')}; median ${median.toFixed(1)}`);
   assert(median < 1000, `median render ${median.toFixed(1)}ms exceeds 1000ms budget`);
+});
+
+console.log('\nphoto positioning table: 120,000 local photos');
+
+const PHOTO_ENTRIES = generatePhotoTable();
+const serialIndex = buildPhotoIndex(PHOTO_ENTRIES);
+
+// Deterministic probe set shared by the correctness and load tests.
+const probes = (() => {
+  const rng = makeRng(0x5eed);
+  const out = [];
+  for (let i = 0; i < 300; i++) {
+    out.push({
+      rollNo: 1 + Math.floor(rng() * 75),
+      warp: Math.floor(rng() * 240),
+      weft: Math.floor(rng() * 160),
+    });
+  }
+  return out;
+})();
+
+function probeIndex(index) {
+  const byRoll = new Map();
+  for (const e of PHOTO_ENTRIES) {
+    if (!byRoll.has(e.rollNo)) byRoll.set(e.rollNo, []);
+    byRoll.get(e.rollNo).push(e);
+  }
+  for (const p of probes) {
+    const fast = findPhoto(index, p.rollNo, p.warp, p.weft);
+    const slow = byRoll
+      .get(p.rollNo)
+      .find(
+        (e) =>
+          p.warp >= e.warpStart &&
+          p.warp < e.warpEnd &&
+          p.weft >= e.weftStart &&
+          p.weft < e.weftEnd,
+      );
+    assertEqual(fast?.photoId, slow?.photoId, `probe roll ${p.rollNo} (${p.warp},${p.weft})`);
+  }
+}
+
+test('table fixture holds exactly 120,000 positioned photos', () => {
+  assertEqual(PHOTO_ENTRIES.length, 120000, 'entry count');
+  assertEqual(serialIndex.count, 120000, 'indexed count');
+});
+
+test('index lookups match a linear scan on 300 deterministic probes', () => {
+  probeIndex(serialIndex);
+});
+
+await testAsync('dual-core load of the 120,000-entry table stays under 1.8s', async () => {
+  const timings = [];
+  for (let run = 0; run < 3; run++) {
+    const t0 = performance.now();
+    const index = await loadPhotoIndex(PHOTO_ENTRIES, { workers: 2 });
+    timings.push(performance.now() - t0);
+    assertEqual(index.count, 120000, `run ${run} indexed count`);
+    if (run === 0) probeIndex(index); // merged index must answer like the serial one
+  }
+  const median = timings.sort((a, b) => a - b)[1];
+  console.log(`  load timings (ms): ${timings.map((t) => t.toFixed(1)).join(', ')}; median ${median.toFixed(1)}`);
+  assert(median < 1800, `median dual-core load ${median.toFixed(1)}ms exceeds 1800ms budget`);
 });
 
 await disposeWorkerPool();

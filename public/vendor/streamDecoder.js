@@ -15,6 +15,7 @@ const VARINT_COUNTS = {
   [TAGS.MARK]: 3,
   [TAGS.ROW_END]: 0,
   [TAGS.BAND_END]: 0,
+  [TAGS.RETRACT]: 2,
 };
 
 export class StreamBandDecoder {
@@ -25,6 +26,7 @@ export class StreamBandDecoder {
     this.colors = null;
     this.kind = null;
     this.marks = [];
+    this.retractions = [];
     this.completedRows = 0;
     this.done = false;
 
@@ -39,6 +41,11 @@ export class StreamBandDecoder {
     this._cursor = 0; // column within the current weft row
     this._currentColor = 0;
     this._finished = false;
+    // Per-cell memory of what a MARK overrode, so a later RETRACT can put the
+    // run-record classification back. Keyed by cell index.
+    this._overrides = new Map();
+    // Outstanding mark per cell index; a cell holds at most one confirmed mark.
+    this._markIndex = new Map();
   }
 
   get totalCellsPainted() {
@@ -149,10 +156,39 @@ export class StreamBandDecoder {
         throw new Error(`mark out of range: warp=${warp} weft=${weft}`);
       }
       const idx = weft * this.width + warp;
+      const existing = this._markIndex.get(idx);
+      if (existing) {
+        // Re-confirming an already broken lattice only updates the shade.
+        existing.colorId = colorId;
+        this.colors[idx] = colorId;
+        return;
+      }
+      this._overrides.set(idx, { kind: this.kind[idx], color: this.colors[idx] });
       // Marks override whatever the row's run records put on the lattice.
       this.kind[idx] = KIND.MISSING;
       this.colors[idx] = colorId;
-      this.marks.push({ warp, weft, colorId });
+      const mark = { warp, weft, colorId };
+      this._markIndex.set(idx, mark);
+      this.marks.push(mark);
+      return;
+    }
+    if (tag === TAGS.RETRACT) {
+      const [warp, weft] = v;
+      if (warp >= this.width || weft >= this.weftRows) {
+        throw new Error(`retract out of range: warp=${warp} weft=${weft}`);
+      }
+      const idx = weft * this.width + warp;
+      const mark = this._markIndex.get(idx);
+      if (!mark) {
+        throw new Error(`retract without a confirmed mark: warp=${warp} weft=${weft}`);
+      }
+      this._markIndex.delete(idx);
+      this.marks.splice(this.marks.indexOf(mark), 1);
+      const base = this._overrides.get(idx);
+      this._overrides.delete(idx);
+      this.kind[idx] = base.kind;
+      this.colors[idx] = base.color;
+      this.retractions.push({ warp, weft, colorId: mark.colorId });
       return;
     }
     if (tag === TAGS.ROW_END) {

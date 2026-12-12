@@ -45,6 +45,14 @@
       </section>
 
       <aside class="side-panel">
+        <section class="orders" id="orders">
+          <h2>补经工单 <small id="orderCount"></small></h2>
+          <p class="hint" id="photoTableStatus">复查照定位表加载中…</p>
+          <ul id="orderList" class="region-list order-list"></ul>
+          <h2>撤回记录 <small id="retractCount"></small></h2>
+          <ul id="retractList" class="region-list"></ul>
+        </section>
+
         <section class="inspector" id="inspector">
           <h2>格子核查</h2>
           <p class="hint">点击布面上任意格子，核对它的真实归类。</p>
@@ -59,6 +67,31 @@
         </section>
       </aside>
     </main>
+
+    <div class="modal hidden" id="orderDetail">
+      <div class="modal-card">
+        <header>
+          <h3 id="odTitle"></h3>
+          <span id="odStatus" class="chip"></span>
+        </header>
+        <div id="odMeta"></div>
+        <div class="compare">
+          <figure>
+            <figcaption>修补前</figcaption>
+            <canvas id="odBefore"></canvas>
+          </figure>
+          <figure>
+            <figcaption id="odAfterLabel">修补后</figcaption>
+            <canvas id="odAfter"></canvas>
+          </figure>
+        </div>
+        <p class="hint" id="odHint"></p>
+        <div class="modal-actions">
+          <button id="odSignBtn" type="button">录入复查照并签回</button>
+          <button id="odCloseBtn" type="button">关闭</button>
+        </div>
+      </div>
+    </div>
 
     <script type="module" src="./app.js"></script>
   </body>

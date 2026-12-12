@@ -6,6 +6,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const suites = [
   'decoder.test.js',
   'criticalCutoffs.test.js',
+  'dispatch.test.js',
   'worker.test.js',
   'perf.test.js',
   'e2e.test.js',

@@ -9,6 +9,9 @@
 //                                                         is a missing-yarn lattice, not a ground cell
 //   ROW_END    0x05                                      terminates one weft row
 //   BAND_END   0x06                                      terminates the band
+//   RETRACT    0x07  warp(leb) weft(leb)                  withdraws a previously confirmed mark;
+//                                                         the lattice cell returns to whatever the
+//                                                         row's run records had put there
 export const TAGS = Object.freeze({
   COLOR: 0x01,
   EMPTY: 0x02,
@@ -16,6 +19,7 @@ export const TAGS = Object.freeze({
   MARK: 0x04,
   ROW_END: 0x05,
   BAND_END: 0x06,
+  RETRACT: 0x07,
 });
 
 export const MAGIC = 0x31424146; // "FAB1" little-endian
@@ -115,6 +119,16 @@ export class BandEncoder {
   rowEnd() {
     this._recordStart();
     this._push([Uint8Array.of(TAGS.ROW_END)]);
+    return this;
+  }
+
+  retract(warp, weft) {
+    this._recordStart();
+    this._push([
+      Uint8Array.of(TAGS.RETRACT),
+      Uint8Array.from(encodeLeb128(warp)),
+      Uint8Array.from(encodeLeb128(weft)),
+    ]);
     return this;
   }
 

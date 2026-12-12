@@ -261,3 +261,90 @@ input[type="range"] {
   background: #4a2226;
   color: #ffb0b0;
 }
+
+.chip-open {
+  background: #4a3a22;
+  color: #ffd9a0;
+}
+
+.chip-signed {
+  background: #23422a;
+  color: #a8e6b0;
+}
+
+.order-list li.signed {
+  opacity: 0.72;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  width: min(760px, 94vw);
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.modal-card header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.modal-card h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.compare {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+
+.compare figure {
+  margin: 0;
+  text-align: center;
+}
+
+.compare figcaption {
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.compare canvas {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  image-rendering: pixelated;
+  display: inline-block;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.modal-actions button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}

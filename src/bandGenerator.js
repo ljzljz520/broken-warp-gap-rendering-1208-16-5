@@ -89,3 +89,79 @@ function buildSpecs() {
 export function generateAllBands() {
   return BAND_SPECS.map((spec) => generateBand(spec));
 }
+
+// Acceptance roll: 28 confirmed broken-warp cells grouped into 12 segments,
+// plus 4 marks the loom later retracts, all embedded in long bare-ground runs.
+// Kept out of BAND_SPECS on purpose: a RETRACT rewrites an already-settled
+// cell, which the prefix-monotonicity tests on the generic bands forbid.
+export const ACCEPTANCE_SPEC = Object.freeze({
+  bandId: 31,
+  width: 240,
+  weftRows: 160,
+  // [warp, weftStart, length] — vertical runs of missing yarn, 28 cells total.
+  segments: [
+    [12, 8, 1],
+    [30, 20, 3],
+    [55, 33, 2],
+    [80, 12, 1],
+    [102, 60, 4],
+    [128, 45, 2],
+    [150, 90, 1],
+    [172, 70, 3],
+    [196, 100, 2],
+    [210, 40, 1],
+    [222, 120, 5],
+    [40, 130, 3],
+  ],
+  // [warp, weft, retractRowsLater] — false alarms withdrawn a few rows on.
+  retracted: [
+    [18, 50, 6],
+    [95, 100, 4],
+    [160, 25, 8],
+    [230, 140, 3],
+  ],
+});
+
+export function generateAcceptanceBand() {
+  const { bandId, width, weftRows, segments, retracted } = ACCEPTANCE_SPEC;
+  const enc = new BandEncoder(bandId, width, weftRows);
+  const marksByRow = new Map();
+  const pushMark = (weft, mark) => {
+    if (!marksByRow.has(weft)) marksByRow.set(weft, []);
+    marksByRow.get(weft).push(mark);
+  };
+  segments.forEach(([warp, weftStart, length], si) => {
+    for (let k = 0; k < length; k++) {
+      pushMark(weftStart + k, { warp, colorId: 171 + si });
+    }
+  });
+  const retractsByRow = new Map();
+  retracted.forEach(([warp, weft, later], i) => {
+    pushMark(weft, { warp, colorId: 190 + i });
+    const at = weft + later;
+    if (!retractsByRow.has(at)) retractsByRow.set(at, []);
+    retractsByRow.get(at).push({ warp, weft });
+  });
+
+  for (let row = 0; row < weftRows; row++) {
+    if (row % 7 === 3) {
+      // Whole-row bare ground: pure ground stretches must stay order-free.
+      enc.empty(width);
+    } else if (row % 2 === 0) {
+      const cells = 48 + (row % 40);
+      enc.color(140 + (row % 61)); // multi-byte shade ids
+      enc.cells(cells);
+      enc.empty(width - cells); // multi-byte empty run lengths
+    } else {
+      const empty = 150 + (row % 60);
+      enc.empty(empty);
+      enc.color(140 + (row % 61));
+      enc.cells(width - empty);
+    }
+    for (const m of marksByRow.get(row) ?? []) enc.mark(m.warp, row, m.colorId);
+    for (const r of retractsByRow.get(row) ?? []) enc.retract(r.warp, r.weft);
+    enc.rowEnd();
+  }
+  const bytes = enc.finish();
+  return { bytes, recordOffsets: enc.recordOffsets, width, weftRows, bandId };
+}

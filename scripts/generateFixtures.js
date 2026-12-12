@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { generateAllBands } from '../src/bandGenerator.js';
+import { generateAllBands, generateAcceptanceBand } from '../src/bandGenerator.js';
 import { decodeBand } from '../src/oneShotDecoder.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -9,7 +9,7 @@ const outDir = path.join(here, '..', 'public', 'bands');
 
 await mkdir(outDir, { recursive: true });
 
-const bands = generateAllBands();
+const bands = [...generateAllBands(), generateAcceptanceBand()];
 const index = [];
 
 for (const band of bands) {
@@ -34,6 +34,8 @@ for (const band of bands) {
     groundCells,
     missingCells,
     markCount: ref.marks.length,
+    retractCount: ref.retractions.length,
+    acceptance: band.bandId === 31,
   });
 }
 
