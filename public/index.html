@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>布样回放 · 断经与露底核查</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>布样回放台</h1>
+      <div class="band-picker">
+        <label for="bandSelect">试织带</label>
+        <select id="bandSelect"></select>
+      </div>
+      <div class="toolbar">
+        <button id="playBtn" type="button">流式播放</button>
+        <button id="resetBtn" type="button">回到断点 0</button>
+        <label class="speed">
+          每帧字节
+          <input id="stepSize" type="number" min="1" value="16" />
+        </label>
+        <span class="divider"></span>
+        <button id="hlNone" type="button" class="active">原色</button>
+        <button id="hlGround" type="button">高亮露底</button>
+        <button id="hlMissing" type="button">高亮缺丝</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="canvas-panel">
+        <div class="status-line">
+          <span id="streamStatus">未载入</span>
+          <span id="rowStatus"></span>
+          <span id="perfStatus"></span>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="fabricCanvas"></canvas>
+        </div>
+        <input id="cutSlider" type="range" min="0" max="0" value="0" />
+        <div class="cut-meta">
+          <span>已收字节 <b id="cutBytes">0</b> / <span id="totalBytes">0</span></span>
+          <span id="cutPct">0%</span>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <section class="inspector" id="inspector">
+          <h2>格子核查</h2>
+          <p class="hint">点击布面上任意格子，核对它的真实归类。</p>
+          <div id="inspectBody" class="inspect-empty">尚未选择格子</div>
+        </section>
+
+        <section class="lists">
+          <h2>露底区域 <small id="groundCount"></small></h2>
+          <ul id="groundList" class="region-list"></ul>
+          <h2>缺丝格子（断经） <small id="missingCount"></small></h2>
+          <ul id="missingList" class="region-list"></ul>
+        </section>
+      </aside>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
